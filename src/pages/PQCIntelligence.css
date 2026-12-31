@@ -1,0 +1,756 @@
+/* ==========================================
+   TLS Reality Lab - PQC Intelligence
+   ========================================== */
+
+.pqi-page {
+
+  --pqi-panel: #111c2e;
+  --pqi-surface: #0c1525;
+  --pqi-border: #29374d;
+  --pqi-text: #e2e8f0;
+  --pqi-muted: #94a3b8;
+  --pqi-accent: #22d3ee;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--pqi-text);
+  text-align: left;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+}
+
+.pqi-page *,
+.pqi-page *::before,
+.pqi-page *::after {
+
+  box-sizing: border-box;
+
+}
+
+.pqi-page h1,
+.pqi-page h2,
+.pqi-page h3,
+.pqi-page h4,
+.pqi-page p {
+
+  margin: 0;
+
+}
+
+.pqi-page h1 {
+
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.25;
+
+}
+
+.pqi-page h2 {
+
+  font-size: 19px;
+  line-height: 1.4;
+
+}
+
+.pqi-page h3 {
+
+  font-size: 16px;
+  line-height: 1.5;
+
+}
+
+.pqi-page h4 {
+
+  font-size: 14px;
+  color: var(--pqi-accent);
+
+}
+
+.pqi-page p,
+.pqi-page li {
+
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+}
+
+
+/* Header */
+
+.pqi-header {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+}
+
+.pqi-header p {
+
+  color: var(--pqi-muted);
+  margin-top: 8px;
+
+}
+
+.pqi-eyebrow {
+
+  color: var(--pqi-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin-bottom: 8px;
+
+}
+
+.pqi-mode {
+
+  padding: 8px 13px;
+  border: 1px solid var(--pqi-border);
+  border-radius: 8px;
+  color: var(--pqi-muted);
+  font-size: 12px;
+  white-space: nowrap;
+
+}
+
+
+/* Panels */
+
+.pqi-panel {
+
+  min-width: 0;
+  background: var(--pqi-panel);
+  border: 1px solid var(--pqi-border);
+  border-radius: 12px;
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+}
+
+.pqi-muted {
+
+  color: var(--pqi-muted);
+  font-size: 13px;
+
+}
+
+.pqi-description {
+
+  color: var(--pqi-text);
+  font-size: 14px;
+
+}
+
+
+/* Inputs */
+
+.pqi-label {
+
+  color: var(--pqi-muted);
+  font-size: 13px;
+  font-weight: 600;
+
+}
+
+.pqi-page select {
+
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+
+  background: var(--pqi-surface);
+  border: 1px solid var(--pqi-border);
+  border-radius: 8px;
+
+  color: var(--pqi-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  color-scheme: dark;
+
+}
+
+.pqi-page button:focus-visible,
+.pqi-page select:focus-visible,
+.pqi-page summary:focus-visible,
+.pqi-page a:focus-visible {
+
+  outline: 2px solid var(--pqi-accent);
+  outline-offset: 4px;
+
+}
+
+
+/* Readiness Overview */
+
+.pqi-overview-grid {
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+}
+
+.pqi-metric {
+
+  min-width: 0;
+  padding: 20px;
+  background: var(--pqi-panel);
+  border: 1px solid var(--pqi-border);
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+}
+
+.pqi-metric strong {
+
+  font-size: 20px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+}
+
+.pqi-metric small {
+
+  color: var(--pqi-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+
+}
+
+
+/* Semantic Status Colors */
+
+.pqi-success {
+
+  color: #4ade80;
+
+}
+
+.pqi-warning {
+
+  color: #fbbf24;
+
+}
+
+.pqi-danger {
+
+  color: #f87171;
+
+}
+
+.pqi-neutral {
+
+  color: #cbd5e1;
+
+}
+
+
+/* Finding Counters */
+
+.pqi-counter-grid {
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+
+}
+
+.pqi-counter {
+
+  min-width: 0;
+  background: var(--pqi-panel);
+  border: 1px solid var(--pqi-border);
+  border-radius: 10px;
+  padding: 16px;
+
+  color: var(--pqi-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+}
+
+.pqi-counter span {
+
+  font-size: 12px;
+  color: var(--pqi-muted);
+
+}
+
+.pqi-counter strong {
+
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+
+}
+
+.pqi-counter:hover,
+.pqi-counter-active {
+
+  border-color: var(--pqi-accent);
+
+}
+
+.pqi-counter-active {
+
+  box-shadow: inset 0 -2px 0 var(--pqi-accent);
+
+}
+
+
+/* Negotiation Metadata */
+
+.pqi-two-column {
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+}
+
+.pqi-metadata {
+
+  margin: 0;
+
+}
+
+.pqi-metadata-row {
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pqi-border);
+
+}
+
+.pqi-metadata-row:last-child {
+
+  border-bottom: none;
+
+}
+
+.pqi-metadata-row dt {
+
+  color: var(--pqi-muted);
+  font-size: 13px;
+
+}
+
+.pqi-metadata-row dd {
+
+  margin: 0;
+  color: var(--pqi-accent);
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+
+}
+
+
+/* Readiness Dimensions */
+
+.pqi-dimensions {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+.pqi-dimension {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--pqi-border);
+  font-size: 13px;
+
+}
+
+.pqi-dimension span:last-child {
+
+  text-align: right;
+  font-weight: 600;
+
+}
+
+.pqi-dimension:last-child {
+
+  border-bottom: none;
+
+}
+
+
+/* Quantum Exposure */
+
+.pqi-exposure-status {
+
+  font-size: clamp(19px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.4;
+
+}
+
+
+/* Certificate Chain */
+
+.pqi-chain {
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+}
+
+.pqi-chain + .pqi-chain {
+
+  border-top: 1px solid var(--pqi-border);
+  padding-top: 22px;
+
+}
+
+.pqi-table-scroll {
+
+  width: 100%;
+  overflow-x: auto;
+
+}
+
+.pqi-table {
+
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+
+}
+
+.pqi-table th,
+.pqi-table td {
+
+  padding: 13px;
+  border-bottom: 1px solid var(--pqi-border);
+  vertical-align: top;
+
+}
+
+.pqi-table th {
+
+  background: var(--pqi-surface);
+  color: var(--pqi-muted);
+  font-weight: 600;
+
+}
+
+.pqi-table td {
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* Findings and Filters */
+
+.pqi-section-heading {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+}
+
+.pqi-filter {
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+}
+
+.pqi-filter label {
+
+  color: var(--pqi-muted);
+  font-size: 12px;
+
+}
+
+.pqi-filter select {
+
+  min-width: 150px;
+
+}
+
+.pqi-findings,
+.pqi-recommendations {
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+}
+
+.pqi-detail {
+
+  background: var(--pqi-surface);
+  border: 1px solid var(--pqi-border);
+  border-radius: 8px;
+
+}
+
+.pqi-detail summary {
+
+  cursor: pointer;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 600;
+
+}
+
+.pqi-detail summary > span:last-child {
+
+  float: right;
+  margin-left: 12px;
+  font-size: 12px;
+
+}
+
+.pqi-detail[open] > summary {
+
+  border-bottom: 1px solid var(--pqi-border);
+
+}
+
+.pqi-detail-content {
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  font-size: 13px;
+
+}
+
+.pqi-evidence {
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+}
+
+.pqi-evidence-item {
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-left: 2px solid var(--pqi-accent);
+  background: var(--pqi-panel);
+
+}
+
+
+/* Migration Recommendations */
+
+.pqi-recommendation {
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--pqi-border);
+  border-radius: 10px;
+  background: var(--pqi-surface);
+
+}
+
+.pqi-recommendation p {
+
+  font-size: 14px;
+
+}
+
+.pqi-recommendation .pqi-detail {
+
+  background: var(--pqi-panel);
+
+}
+
+
+/* Standards References */
+
+.pqi-references {
+
+  font-size: 13px;
+
+}
+
+.pqi-references a {
+
+  color: var(--pqi-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+
+}
+
+.pqi-references ul,
+.pqi-limitations,
+.pqi-detail-content ul,
+.pqi-detail-content ol {
+
+  margin: 8px 0;
+  padding-left: 22px;
+
+}
+
+.pqi-page li + li {
+
+  margin-top: 7px;
+
+}
+
+
+/* Privacy Footer */
+
+.pqi-footer {
+
+  padding: 20px 0;
+  border-top: 1px solid var(--pqi-border);
+  color: var(--pqi-muted);
+  font-size: 13px;
+
+}
+
+.pqi-footer strong {
+
+  color: var(--pqi-accent);
+
+}
+
+.pqi-footer p {
+
+  margin-top: 8px;
+
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 1100px) {
+
+  .pqi-overview-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+  .pqi-counter-grid {
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+  }
+
+  .pqi-two-column {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .pqi-page {
+
+    padding: 14px;
+    gap: 14px;
+
+  }
+
+  .pqi-header {
+
+    flex-direction: column;
+
+  }
+
+  .pqi-panel,
+  .pqi-metric {
+
+    padding: 16px;
+
+  }
+
+  .pqi-counter-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+  .pqi-overview-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .pqi-section-heading {
+
+    flex-wrap: wrap;
+    align-items: flex-start;
+
+  }
+
+  .pqi-filter {
+
+    width: 100%;
+
+  }
+
+  .pqi-dimension {
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+  }
+
+  .pqi-dimension span:last-child {
+
+    text-align: left;
+
+  }
+
+  .pqi-detail summary > span:last-child {
+
+    display: block;
+    float: none;
+    margin: 8px 0 0;
+
+  }
+
+}

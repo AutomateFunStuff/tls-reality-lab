@@ -1,0 +1,20 @@
+title = "TLS Reality Lab"
+
+[extend]
+useDefault = true
+
+# Only suppress the exact public TLS group identifiers in these three test files.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public TLS named groups in parser and assessment fixtures"
+condition = "AND"
+paths = [
+  '''(^|/)backend/tests/test_tls_probe_parser\.py$''',
+  '''(^|/)src/tests/securityAssessment(Engine|Rules)\.test\.ts$''',
+]
+regexTarget = "secret"
+regexes = [
+  '''^(X25519MLKEM768|SecP256r1MLKEM768|SecP384r1MLKEM1024)$''',
+]

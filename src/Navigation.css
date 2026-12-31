@@ -1,0 +1,194 @@
+
+/* ==========================================
+   TLS REALITY LAB - APPLICATION NAVIGATION
+   ========================================== */
+
+.tls-application {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.tls-navigation {
+  width: 100%;
+  background: #111c2e;
+  border-bottom: 1px solid #263449;
+  text-align: left;
+}
+
+.tls-navigation-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   APPLICATION BRAND
+   ========================================== */
+
+.tls-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.tls-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #123344;
+  border: 1px solid #155e75;
+  border-radius: 9px;
+  color: #67e8f9;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tls-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tls-brand-text strong {
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tls-brand-text span {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================
+   NAVIGATION MENU
+   ========================================== */
+
+.tls-navigation-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tls-nav-button {
+  padding: 11px 15px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.tls-nav-button:hover {
+  background: #16283b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+.tls-nav-button.active {
+  background: #123344;
+  color: #67e8f9;
+  border-color: #155e75;
+}
+
+.tls-nav-button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   APPLICATION STATUS
+   ========================================== */
+
+.tls-navigation-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tls-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #34d399;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   PAGE CONTENT
+   ========================================== */
+
+.tls-page-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   RESPONSIVE NAVIGATION
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+  .tls-navigation-status {
+    display: none;
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .tls-navigation-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .tls-navigation-menu {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .tls-nav-button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .tls-navigation-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tls-nav-button {
+    width: 100%;
+    text-align: left;
+  }
+
+}

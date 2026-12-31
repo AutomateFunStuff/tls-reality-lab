@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "OFFLINE_CANDIDATE_ONLY",
+  "trust_approval": "NOT_ASSESSED",
+  "source": {
+    "path": "/opt/homebrew/etc/ca-certificates/cert.pem",
+    "sha256": "d48df1e31c8d1d563829113135406525294a9859e211230833cb7aeb84a13395",
+    "count": 179
+  },
+  "exclusion": {
+    "label": "Apple Developer ID Certification Authority G1",
+    "issuer": "Apple Root CA",
+    "serial_hex": "187AA9A8C296210C",
+    "reason": "Non-self-issued intermediate outside the root-only candidate policy",
+    "der_sha256": "7afc9d01a62f03a2de9637936d4afe68090d2de18d03f29c88cfb0b1ba63587f"
+  },
+  "candidate": {
+    "count": 178,
+    "sha256": "b53e7c9954b2f12d63db86e8ee930b47e34bdb96d84a733b497cc800954c9285"
+  }
+}

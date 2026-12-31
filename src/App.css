@@ -1,0 +1,303 @@
+
+.tls-lab {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* Application Header */
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #263449;
+}
+
+.lab-header h1 {
+  color: #67e8f9;
+  font-size: 32px;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.lab-header p {
+  color: #94a3b8;
+  margin: 6px 0 0;
+}
+
+.simulation-label {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Scenario Header */
+
+.scenario-header {
+  margin: 28px 0;
+}
+
+.scenario-header h2 {
+  margin-bottom: 8px;
+}
+
+.scenario-header p {
+  color: #94a3b8;
+}
+
+/* Cryptographic Summary */
+
+.crypto-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: #111c2e;
+  border: 1px solid #263449;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.summary-card span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.summary-card strong {
+  color: #67e8f9;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+/* Main Explorer Layout */
+
+.explorer-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.timeline-panel,
+.inspector-panel {
+  background: #111c2e;
+  border: 1px solid #263449;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.timeline-panel h2,
+.inspector-panel h2 {
+  margin-top: 0;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Timeline Messages */
+
+.timeline-message {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #0b1120;
+  color: #e2e8f0;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.timeline-message:hover {
+  background: #16283d;
+  border-color: #0891b2;
+}
+
+.timeline-message.active {
+  background: #123344;
+  border-color: #22d3ee;
+}
+
+.message-title {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.message-direction {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 8px 0;
+}
+
+/* Encryption Status */
+
+.protection-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+.plaintext {
+  color: #fbbf24;
+  background: #422c13;
+}
+
+.encrypted {
+  color: #34d399;
+  background: #12382e;
+}
+
+/* Message Inspector */
+
+.inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.inspector-header h2 {
+  color: #67e8f9;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.direction-box {
+  background: #0b1120;
+  border: 1px solid #263449;
+  padding: 14px;
+  border-radius: 6px;
+  color: #67e8f9;
+  font-family: monospace;
+  margin: 12px 0 24px;
+}
+
+.explanation {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+/* Cryptographic Field Inspector */
+
+.crypto-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.crypto-field {
+  background: #0b1120;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.crypto-field summary {
+  padding: 16px;
+  cursor: pointer;
+}
+
+.crypto-field summary:hover {
+  background: #162235;
+}
+
+.field-name {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.field-value {
+  display: block;
+  color: #67e8f9;
+  font-size: 14px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.field-explanation {
+  border-top: 1px solid #263449;
+  padding: 16px;
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+/* Technical Reference */
+
+.rfc-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #263449;
+  margin-top: 24px;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.rfc-reference a {
+  color: #67e8f9;
+}
+
+/* Privacy Footer */
+
+.privacy-footer {
+  border-top: 1px solid #263449;
+  margin-top: 32px;
+  padding: 24px 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.privacy-footer strong {
+  color: #34d399;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 850px) {
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tls-lab {
+    padding: 16px;
+  }
+
+  .lab-header {
+    flex-wrap: wrap;
+  }
+
+  .lab-header h1 {
+    font-size: 26px;
+  }
+
+  .timeline-panel,
+  .inspector-panel {
+    padding: 16px;
+  }
+}
