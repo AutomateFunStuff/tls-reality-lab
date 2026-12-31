@@ -15,10 +15,10 @@ Open [the dashboard](http://127.0.0.1:8080/). Stop with `docker compose down`. T
 
 ## From a published release
 
-Once the maintainer makes the GitHub package public, replace OWNER with the lowercase GitHub account or organization. Choose the published version you intend to run. This single command works in PowerShell and Unix shells.
+Use the following command in PowerShell or a Unix shell.
 
 ```sh
-docker run --rm --init --read-only --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m --pids-limit 96 --memory 512m -p 127.0.0.1:8080:8080 ghcr.io/OWNER/tls-reality-lab:v1.1.0-rc.1
+docker run --rm --init --read-only --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m --pids-limit 96 --memory 512m -p 127.0.0.1:8080:8080 ghcr.io/automatefunstuff/tls-reality-lab:v1.1.0-rc.1
 ```
 
 Open the same dashboard. Ctrl+C stops the foreground container. Docker selects linux/amd64 or linux/arm64. Windows requires a Linux container engine.
@@ -39,36 +39,24 @@ Open the same dashboard. Ctrl+C stops the foreground container. Docker selects l
 - Keep the host binding at 127.0.0.1. The service has no user authentication. Do not expose it through a public server, reverse proxy or shared Docker network. Host and Origin checks help protect the local browser. They do not authenticate network clients. Use a trusted Docker host and network.
 - The existing native Mac launcher retains its own per-site authorization and root policy. Its setup guide covers that mode only.
 
-## Maintainer release
+## Frequently asked questions
 
-Run `docker build --target test .`, start Compose and run `python3 scripts/check_container.py` from the host. The script checks offline preview and request restrictions. Manually verify a live classical connection to the demo, compare hybrid and inspect both chains. Confirm an unrelated authorized public site works without configuration. Stop Compose. Run frontend lint and the native test suite separately.
+**Can I verify which image I downloaded?**
 
-Review all tracked files for sensitive content and third-party licensing before publishing. Use a fresh snapshot if keeping local development history private. These commands assume a reviewed and committed working tree on macOS, GitHub CLI signed into the intended account, and a new repository name. The new repository will be public. Keep this checkout for future releases.
+Run `docker buildx imagetools inspect ghcr.io/automatefunstuff/tls-reality-lab:v1.1.0-rc.1`. The release candidate's multi-platform index digest is `sha256:5f49b5e2d8f56220f5ac8db8e7e9e11135fc96434c0174df020975dbaf68fe50`. To pin that exact image, replace `:v1.1.0-rc.1` in the run command with `@sha256:5f49b5e2d8f56220f5ac8db8e7e9e11135fc96434c0174df020975dbaf68fe50`.
 
-```sh
-cd ~/Projects/tls-reality-lab
-git archive --format=zip -o ../tls-release-source.zip HEAD
-unzip -q ../tls-release-source.zip -d ../tls-reality-lab-public
-cd ../tls-reality-lab-public
-git init -b main
-git add .
-git diff --cached --check
-git status --short
-gh auth status
-```
+**Why does the log show 0.0.0.0?**
 
-After reviewing the staged content, publish the snapshot.
+That is the listening address inside the container. The command above publishes only to host loopback. Check `docker ps` for `127.0.0.1:8080->8080/tcp`.
 
-```sh
-git commit -m "Release TLS Reality Lab Docker edition"
-gh repo create tls-reality-lab --public --source=. --remote=origin --push
-```
+**Can I use the lab offline?**
 
-Wait for both native Linux jobs to pass on main. A main push only verifies. A v1.1.* tag starts another verification and publishes architecture images to GitHub Container Registry. The versioned multi-platform image is assembled only after both jobs succeed. Ensure Actions has package write access.
+After downloading the image, use Learning Lab for simulations or Preview for input validation. Live checks need working DNS and outbound TCP 443.
 
-```sh
-git tag -a v1.1.0-rc.1 -m "First Docker release candidate"
-git push origin v1.1.0-rc.1
-```
+**What if I already have a container running?**
 
-Check the workflow summary, make the container package public in GitHub package settings, and test the pull from a clean machine without registry credentials. Replace OWNER in the install example with the actual namespace. Verify Windows, macOS and Linux startup before calling the release stable. Third-party components retain their own licenses. The public CA list is derived from certifi (Mozilla Public License 2.0, https://github.com/certifi/python-certifi).
+Open the existing dashboard first. If switching from Compose, run `docker compose down` in the project directory. For a named background container started with `--name tls-reality-lab`, use `docker stop tls-reality-lab` and `docker start tls-reality-lab` to stop and resume it.
+
+## Notices
+
+The application uses the MIT license. Third-party components retain their licenses. The public CA list comes from [certifi](https://github.com/certifi/python-certifi) under the Mozilla Public License 2.0.

@@ -1,19 +1,29 @@
 # TLS Reality Lab
 
-Explore one TLS 1.3 connection, from the requested key exchange to the certificate that identifies the server. The local dashboard explains what OpenSSL verified, which algorithms were negotiated and what the result leaves unknown.
+Explore what happens when you connect to a public HTTPS site. Compare classical and hybrid TLS 1.3 key exchange, inspect the certificate chain and see how the server authenticated itself.
 
-## Start with Docker
+**[v1.1.0-rc.1 release candidate](docs/release-v1.1.0-rc.1.md)** · [Docker guide](docs/docker.md) · [Build checks](https://github.com/AutomateFunStuff/tls-reality-lab/actions) · [MIT license](LICENSE)
 
-Use Docker with Linux containers and Compose v2 on Linux, macOS or Windows. Builds target x86-64 and ARM64. From the extracted project directory run
+## Run the published image
+
+Use Docker Engine on Linux or Docker Desktop in Linux container mode on macOS or Windows. Docker selects the build for x86-64 or ARM64. You only need Docker and a browser.
+
+Copy this command into Terminal or PowerShell. It downloads the image and runs it in the foreground.
 
 ```sh
-docker compose up --build -d
-docker compose ps
+docker run --rm --init --read-only --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m --pids-limit 96 --memory 512m -p 127.0.0.1:8080:8080 ghcr.io/automatefunstuff/tls-reality-lab:v1.1.0-rc.1
 ```
 
-Open [Live TLS](http://127.0.0.1:8080/). Paste a public HTTPS URL, select **Preview** to check its format offline, then **Run handshake** to connect. Only the hostname on port 443 is tested. The site must support TLS 1.3 and the selected group. No per-site setup is needed. Stop with `docker compose down`.
+Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)**. Keep the terminal open while you use the lab. Press Ctrl+C to stop and remove the container. Keep the port bound to loopback.
 
-Read the [Docker guide](docs/docker.md) for the prebuilt image command, privacy limits, troubleshooting and release procedure. Keep the lab on loopback. Project code is under the [MIT license](LICENSE).
+## Try your first connection
+
+1. Open **Live TLS** and keep the demo URL or paste an HTTPS URL you are authorized to check. The browser extracts the hostname and discards the path, query and fragment before sending the request.
+2. Select **Preview** to check the input offline. Choose **Classical** and **Run handshake** for one live connection on port 443.
+3. Read **Overview**, then open **Certificates** to compare what the server sent with the path OpenSSL verified.
+4. Select **Compare with hybrid** and run the second handshake. Look for `X25519MLKEM768` in **Comparison**. The server can still authenticate with RSA or ECDSA. A failed connection leaves hybrid support uncertain.
+
+For a local source build, see [Build from source](docs/docker.md#from-source). Use one installation at a time on port 8080.
 
 ## Choose a workspace
 
@@ -22,6 +32,30 @@ Read the [Docker guide](docs/docker.md) for the prebuilt image command, privacy 
 | Enter a public HTTPS URL in Docker or an approved origin on the native launcher and inspect the resulting connection. | Explore example handshakes, negotiation, security, certificates, protocol differences, failures and PQC. |
 | One explicit run requests one TLS 1.3 handshake. Comparison needs a second run. | Simulations stay separate from live evidence. |
 | Inspect the peer chain and the verified path independently. | Experiment with scenarios without connecting to their example hosts. |
+
+## Read the result
+
+- **Negotiation** explains the cipher suite, transcript hash, selected group and peer signature.
+- **Handshake** illustrates a typical exchange using the result. Packet timing and message order are not captured.
+- **Security and Certificates** explain hostname verification, leaf validity, extensions and the path ending at the selected anchor.
+- **PQC** separates hybrid X25519MLKEM768 key establishment from server authentication. An RSA or ECDSA signature is still classical.
+- **Comparison** compares two TLS 1.3 connections. Certificates can change between runs. A failed attempt produces no verified report.
+
+## Scope and privacy
+
+With the native launcher, only the X1 demo is enabled by default. An operator can configure up to 16 additional authorized HTTPS origins on port 443, each with a single pinned root. The app makes no HTTP request to the remote website. Live DNS queries and TLS connections can be observed by network operators and the destination.
+
+Results stay in page memory across workspace switches. Use **Clear results** or reload to discard them. Local authorization and trust files persist. A verified path alone cannot establish revocation status, application safety, support for other TLS versions or overall post-quantum readiness.
+
+## Documentation
+
+- [Docker installation and FAQ](docs/docker.md)
+- [Native Mac user guide and troubleshooting](docs/live-tls-guide.md)
+- [Architecture and security boundaries](docs/local-architecture.md)
+- [Release notes and validation](docs/release-v1.0.0.md)
+
+<details>
+<summary>Optional native Apple Silicon setup and developer tests</summary>
 
 ## Native macOS launcher (optional)
 
@@ -50,26 +84,6 @@ backend/.venv/bin/python scripts/trust/check_anchors.py
 
 The candidate policy pins the bytes of `/opt/homebrew/etc/ca-certificates/cert.pem`. A different Homebrew bundle can prevent live setup even on another Apple Silicon Mac. If the digest differs, stop and review the changed inventory. Do not simply substitute a new digest or disable verification. The builder writes a private candidate under `~/.tls-reality-lab` and leaves the system keychain unchanged.
 
-## Read the result
-
-- **Negotiation** explains the cipher suite, transcript hash, selected group and peer signature.
-- **Handshake** illustrates a typical exchange using the result. Packet timing and message order are not captured.
-- **Security and Certificates** explain hostname verification, leaf validity, extensions and the path ending at the selected anchor.
-- **PQC** separates hybrid X25519MLKEM768 key establishment from server authentication. An RSA or ECDSA signature is still classical.
-- **Comparison** compares two TLS 1.3 connections. Certificates can change between runs. A failed attempt produces no verified report.
-
-## Scope and privacy
-
-With the native launcher, only the X1 demo is enabled by default. An operator can configure up to 16 additional authorized HTTPS origins on port 443, each with a single pinned root. The app makes no HTTP request to the remote website. Live DNS queries and TLS connections can be observed by network operators and the destination.
-
-Results stay in page memory across workspace switches. Use **Clear results** or reload to discard them. Local authorization and trust files persist. A verified path alone cannot establish revocation status, application safety, support for other TLS versions or overall post-quantum readiness.
-
-## Documentation
-
-- [User guide and troubleshooting](docs/live-tls-guide.md)
-- [Architecture and security boundaries](docs/local-architecture.md)
-- [Release notes and validation](docs/release-v1.0.0.md)
-
 ## Backend integration tests
 
 From the repository root, compile the test helpers after creating or replacing the virtual environment, changing native sources or upgrading OpenSSL.
@@ -80,3 +94,5 @@ backend/.venv/bin/python scripts/build_test_helpers.py
 ```
 
 The release checker builds these automatically in its temporary checkout. Keep the generated executables out of version control.
+
+</details>
