@@ -1,8 +1,17 @@
+![TLS Reality Lab — See what’s behind the padlock. Hybrid TLS 1.3 combines X25519 and ML-KEM-768.](docs/images/tls-reality-lab.png)
+
+[![Container checks](https://github.com/AutomateFunStuff/tls-reality-lab/actions/workflows/container.yml/badge.svg?branch=main)](https://github.com/AutomateFunStuff/tls-reality-lab/actions/workflows/container.yml)
+[![Release candidate](https://img.shields.io/badge/release-v1.1.0--rc.1-5ee4f2)](https://github.com/AutomateFunStuff/tls-reality-lab/releases/tag/v1.1.0-rc.1)
+[![Docker platforms](https://img.shields.io/badge/docker-amd64%20%7C%20arm64-326ce5)](docs/docker.md)
+[![License MIT](https://img.shields.io/badge/license-MIT-96d5ae)](LICENSE)
+
 # TLS Reality Lab
 
-Explore what happens when you connect to a public HTTPS site. Compare classical and hybrid TLS 1.3 key exchange, inspect the certificate chain and see how the server authenticated itself.
+**Can a TLS connection use post-quantum key exchange and still authenticate the server with an RSA or ECDSA signature?** Yes. Run two TLS 1.3 handshakes against the same hostname and compare the negotiated group, peer signature and verified certificate chain side by side.
 
-**[v1.1.0-rc.1 release candidate](docs/release-v1.1.0-rc.1.md)** · [Docker guide](docs/docker.md) · [Build checks](https://github.com/AutomateFunStuff/tls-reality-lab/actions) · [MIT license](LICENSE)
+Use **Live TLS** to check a public HTTPS site from your own machine. Open **Learning Lab** for simulated handshakes you can explore offline.
+
+[Docker guide](docs/docker.md) · [Release notes](docs/release-v1.1.0-rc.1.md) · [Report an issue](https://github.com/AutomateFunStuff/tls-reality-lab/issues/new)
 
 ## Run the published image
 
