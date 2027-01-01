@@ -32,3 +32,27 @@
 .lab-lessons button { background:#131e31; padding:10px 13px; color:#dae4f4; font:inherit; border:1px solid #334660; border-radius:8px; cursor:pointer }
 .lab-lessons button[aria-pressed=true] { background:#332547; color:#e9d5ff; border-color:#b49cdb }
 @media(max-width:480px) { .lab-shell .lab-modes button { padding:10px 12px; font-size:14px } }
+
+.tour-links { margin-left:auto; display:flex; gap:22px; font-size:15px }
+.tour { max-width:1360px; margin:auto; padding:40px 4% 12px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5% }
+.tour strong { color:#68e3f4; font:600 13px monospace; letter-spacing:1.6px }
+.tour h1 { font-size:clamp(28px,3.1vw,46px); line-height:1.12; letter-spacing:-.045em; margin:16px 0 }
+.tour p { color:#b8c8de; line-height:1.55; max-width:52ch }
+.tour button { border:1px solid #435572; border-radius:8px; color:#cee0f4; background:#132038; padding:12px 18px; margin:4px 8px 0 0; cursor:pointer }
+.tour button[aria-pressed=true] { background:#67e8f9; color:#082334; border-color:#67e8f9 }
+.tour-result { padding:12px 24px 20px; border-radius:16px; background:#111c2e; border:1px solid #2b415c }
+.tour-result svg { display:block; width:100%; max-height:154px; margin-bottom:8px }
+.tour-result div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 0; border-top:1px solid #2b415c; font-size:15px }
+.tour-result code { font-size:14px; color:#74ecdc }
+.tour-result p { margin:6px 0 0; font-size:14px; min-height:3.1em }
+.tour + .lab-lessons { max-width:1360px; margin:12px auto; border-top:1px solid #23344c }
+@media(max-width:850px) {
+  .tour { grid-template-columns:1fr; gap:16px; padding-top:24px }
+  .tour-links { order:3; width:100%; margin:10px 0 0; font-size:14px; justify-content:space-between }
+  .tour-result { padding-inline:14px }
+  .tour-result div { font-size:14px }
+}
+@media(max-width:850px) {
+  .tour-links { padding-inline:16px }
+  .tour + .lab-lessons button { padding:10px; font-size:14px }
+}

@@ -13,7 +13,7 @@ Use **Live TLS** to check a public HTTPS site from your own machine. Open **Lear
 
 [Docker guide](docs/docker.md) · [Release notes](docs/release-v1.1.0-rc.1.md) · [Report an issue](https://github.com/AutomateFunStuff/tls-reality-lab/issues/new)
 
-[See all seven dashboard views](docs/live-demo.md) · [Watch the 24-second demo](docs/images/tls-demo.gif)
+[**Try the interactive demo in your browser**](https://automatefunstuff.github.io/tls-reality-lab/) · [See all seven dashboard views](docs/live-demo.md) · [Watch the 24-second demo](docs/images/tls-demo.gif)
 
 ## Run the published image
 

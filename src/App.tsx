@@ -18,7 +18,9 @@ import "./Navigation.css";
 import "./LabShell.css";
 import ApiStatus from "./components/ApiStatus";
 
-const LiveTLS = lazy(() =>
+import PublicDemo from "./components/PublicDemo";
+const demo = import.meta.env.MODE === "pages";
+const LiveTLS = demo ? () => null : lazy(() =>
   import("./pages/LiveTLS").catch(() => ({
     default: function DashboardUnavailable() {
       return (
@@ -113,7 +115,7 @@ function App() {
 
   const [activePage, setActivePage] =
     useState<ApplicationPage>("HANDSHAKE");
-  const [learning, setLearning] = useState(false);
+  const [learning, setLearning] = useState(demo);
 
   const [
     selectedScenarioId,
@@ -266,16 +268,19 @@ function App() {
           </div>
 
 
-          <nav className="tls-navigation-menu lab-modes" aria-label="Workspace">
+          {demo ? <nav className="tour-links" aria-label="Project">
+            <a href="https://github.com/AutomateFunStuff/tls-reality-lab">GitHub</a>
+            <a href="https://github.com/AutomateFunStuff/tls-reality-lab#run-the-published-image">Run live with Docker ↗</a>
+          </nav> : <nav className="tls-navigation-menu lab-modes" aria-label="Workspace">
             <button type="button" className={`tls-nav-button ${learning ? "" : "active"}`}
               aria-pressed={!learning} onClick={() => setLearning(false)}>Live TLS</button>
             <button type="button" className={`tls-nav-button ${learning ? "active" : ""}`}
               aria-pressed={learning} onClick={() => setLearning(true)}>Learning Lab</button>
-          </nav>
+          </nav>}
 
           <div className="tls-navigation-status">
 
-            {!learning ? <ApiStatus /> : <span className="lab-simulation">Simulation Mode</span>}
+            {!demo && !learning ? <ApiStatus /> : <span className="lab-simulation">Simulation Mode</span>}
 
           </div>
 
@@ -286,18 +291,19 @@ function App() {
 
       <div className="tls-page-content">
 
-        <div hidden={learning}>
+        {demo ? <PublicDemo /> : <div hidden={learning}>
           <Suspense fallback={<main className="tls-lab" role="status">Loading Live TLS…</main>}>
             <LiveTLS />
           </Suspense>
-        </div>
+        </div>}
         {learning && <>
           <div className="lab-lessons">
-            <p>Simulated examples · Your live result stays in this tab and is separate from these lessons.</p>
+            {demo ? <p>Explore seven lessons. These simulations run in your browser without contacting a TLS target.</p> :
+              <p>Simulated examples · Your live result stays in this tab and is separate from these lessons.</p>}
             <nav aria-label="Learning Lab topics">
               {navigationItems.map(item => (
                 <button type="button" key={item.id} aria-pressed={activePage === item.id}
-                  onClick={() => setActivePage(item.id)}>{item.label}</button>
+                  onClick={() => setActivePage(item.id)}>{demo ? item.label.replace(" Intelligence", "").replace(" Explorer", "") : item.label}</button>
               ))}
             </nav>
           </div>

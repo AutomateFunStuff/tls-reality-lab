@@ -3,8 +3,17 @@ import { defineConfig } from 'vite'
 
 const localApi = 'http://127.0.0.1:8011'
 
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/tls-reality-lab/' : '/',
+  plugins: [react(), mode === 'pages' && {
+    name: 'simulation-only',
+    transformIndexHtml(html: string) {
+      return html.replace('<head>', `<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Explore TLS 1.3 and hybrid key exchange through interactive simulations in your browser.">`)
+        .replace('<title>tls-reality-lab</title>', '<title>TLS Reality Lab · Interactive demo</title>')
+    },
+  }],
   server: {
     host: '127.0.0.1',
     port: 5173,
@@ -33,4 +42,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
