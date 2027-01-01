@@ -13,6 +13,8 @@ Use **Live TLS** to check a public HTTPS site from your own machine. Open **Lear
 
 [Docker guide](docs/docker.md) · [Release notes](docs/release-v1.1.0-rc.1.md) · [Report an issue](https://github.com/AutomateFunStuff/tls-reality-lab/issues/new)
 
+[See all seven dashboard views](docs/live-demo.md) · [Watch the 24-second demo](docs/images/tls-demo.gif)
+
 ## Run the published image
 
 Use Docker Engine on Linux or Docker Desktop in Linux container mode on macOS or Windows. Docker selects the build for x86-64 or ARM64. You only need Docker and a browser.
@@ -24,6 +26,21 @@ docker run --rm --init --read-only --cap-drop=ALL --security-opt no-new-privileg
 ```
 
 Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)**. Keep the terminal open while you use the lab. Press Ctrl+C to stop and remove the container. Keep the port bound to loopback.
+
+## What changed between two connections?
+
+In these two runs against `example.com`, the key exchange changed from X25519 to X25519MLKEM768. Both connections used ECDSA P-256 for authentication and presented the same leaf certificate. Your results can vary.
+
+[![Side-by-side TLS 1.3 results with the negotiated group highlighted](docs/images/comparison.png)](docs/live-demo.md)
+
+<details>
+<summary>Watch the 24-second walkthrough</summary>
+
+<img src="docs/images/tls-demo.gif" width="540" alt="Six slides explain the hybrid exchange, ECDSA signature, trust path and comparison.">
+
+[Read the walkthrough with full-size screenshots](docs/live-demo.md)
+
+</details>
 
 ## Try your first connection
 
